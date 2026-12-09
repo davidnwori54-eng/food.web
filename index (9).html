@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOD BRAND – Foods with Welcoming Tastes | Iyana-Ipaja, Lagos</title>
+<meta name="description" content="Order delicious Nigerian meals online for delivery in Iyana-Ipaja, Lagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B3121F;--red2:#8E0E18;--cream:#FFF6E9;--white:#fff;--ink:#2A2523;--mute:#6b625d;--gold:#E8A317;--r:20px;--sh:0 8px 24px rgba(60,20,10,.12)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 1rem/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1120px,92%);margin:auto}
+section{padding:72px 0}
+.sec-h{text-align:center;margin-bottom:36px}
+.sec-h h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--red)}
+.sec-h p{color:var(--mute);max-width:560px;margin:8px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:13px 26px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s;min-height:46px}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-line{background:transparent;border:2px solid #fff;color:#fff}
+.btn-wa{background:#1fa855;color:#fff}
+.btn-sm{padding:9px 16px;min-height:40px;font-size:.92rem}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--red);display:grid;place-items:center;z-index:100;transition:opacity .5s}
+#loader.off{opacity:0;pointer-events:none}
+#loader span{font-size:3.4rem;animation:bob .8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-14px) rotate(8deg)}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,233,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font:800 1.3rem Fraunces,serif;color:var(--red);text-decoration:none;white-space:nowrap}
+nav ul{list-style:none;padding:0;display:flex;gap:20px}
+nav a{text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover{color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center}
+.cartbtn{position:relative;background:var(--red);color:#fff;border:0;border-radius:99px;width:46px;height:46px;font-size:1.2rem;cursor:pointer}
+.cartbtn b{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--ink);border-radius:99px;min-width:22px;height:22px;font-size:.78rem;display:grid;place-items:center;padding:0 4px}
+.burger{display:none;background:none;border:2px solid var(--ink);border-radius:10px;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
+@media(max-width:860px){.burger{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--cream);box-shadow:var(--sh);padding:12px 4%}nav.open{display:block}nav ul{flex-direction:column;gap:4px}nav a{display:block;padding:12px 4px}}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--red) 0%,var(--red2) 100%);color:#fff;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}
+.hero .sub{font-size:clamp(1.2rem,3vw,1.6rem);color:var(--gold);font-weight:800;margin:12px 0;animation:pop 1s .4s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.hero p.lead{max-width:460px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.herovis{position:relative}
+.herovis .photo{border-radius:50% 50% var(--r) var(--r)/40% 40% var(--r) var(--r);aspect-ratio:1/1;width:100%;object-fit:cover;border:6px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(0,0,0,.35);background:#fff}
+.float{position:absolute;font-size:2rem;animation:bob 2s ease-in-out infinite alternate}
+.chefs{display:flex;gap:14px;align-items:flex-end;margin-top:28px}
+.chef{display:flex;gap:8px;align-items:flex-end}
+.chef svg{width:64px;flex:none}
+.say{background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:.84rem;font-weight:600;box-shadow:var(--sh);max-width:190px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.herovis{max-width:360px;margin:auto}.chefs{flex-direction:column;align-items:flex-start}}
+/* menu */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f3e3cf}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.07)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--red);font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:99px}
+.pop{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--ink);font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:99px}
+.card .tx{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.2rem}
+.card p{color:var(--mute);font-size:.92rem;flex:1}
+.price{font:800 1.3rem Fraunces,serif;color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.center{text-align:center;margin-top:32px}
+.note{font-size:.82rem;color:var(--mute)}
+/* carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
+.car .card{flex:0 0 min(260px,75%);scroll-snap-align:start}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about p+p{margin-top:12px}
+.abv{background:var(--red);border-radius:var(--r);padding:32px;color:#fff;text-align:center}
+.abv span{font-size:4rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.white{background:#fff}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.why div{text-align:center;padding:22px 14px;border-radius:var(--r);background:var(--cream)}
+.why span{font-size:2.2rem}
+.why h3{font-size:1.05rem;margin:6px 0 4px}
+.why p{font-size:.9rem;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.gal img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:16px;transition:transform .3s}
+.gal img:hover{transform:scale(1.04)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.rev blockquote{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev cite{display:block;margin-top:10px;font-weight:800;font-style:normal}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
+td,th{padding:10px 14px;text-align:left;border-bottom:1px solid #f0e4d4;font-size:.95rem}
+th{background:var(--red);color:#fff}
+.box{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.box h3{margin-bottom:10px;color:var(--red)}
+.box li{list-style:none;padding:6px 0}
+.box ul{padding:0}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.social a{border:2px solid currentColor;border-radius:99px;padding:6px 16px;text-decoration:none;font-weight:800;font-size:.9rem}
+footer{background:var(--ink);color:#eee;padding:48px 0 24px}
+footer .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+footer h3{color:var(--gold);font-size:1.05rem;margin-bottom:8px}
+footer ul{list-style:none;padding:0}
+footer a{text-decoration:none;opacity:.9}footer a:hover{text-decoration:underline}
+.copy{text-align:center;margin-top:32px;font-size:.85rem;opacity:.7}
+/* floating */
+.fab{position:fixed;right:16px;z-index:40;border:0;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;font-size:1.5rem;cursor:pointer;box-shadow:var(--sh);text-decoration:none}
+#wa{bottom:20px;background:#1fa855;color:#fff}
+#top{bottom:88px;background:var(--ink);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+#top.show{opacity:1;pointer-events:auto}
+/* dialogs */
+dialog{border:0;border-radius:var(--r);padding:0;width:min(560px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.4);color:var(--ink)}
+dialog::backdrop{background:rgba(30,10,5,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--red);color:#fff;position:sticky;top:0}
+.dh h2{font-size:1.2rem}
+.x{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:44px;height:44px}
+.db{padding:20px}
+.dimg{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e4d4}
+.item img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;cursor:pointer}
+.rm{background:none;border:0;color:var(--red);cursor:pointer;font-size:.82rem;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;padding:6px 0}
+.tot.big{font-weight:800;font-size:1.15rem;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.empty{text-align:center;padding:32px 8px}.empty span{font-size:3.4rem}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:.92rem}
+input,select,textarea{width:100%;padding:12px;border:2px solid #e5d6c2;border-radius:12px;background:#fff}
+input:invalid:not(:placeholder-shown){border-color:var(--red)}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em}
+.pay{display:grid;gap:10px;margin:8px 0}
+.pay label{display:flex;gap:10px;align-items:center;border:2px solid #e5d6c2;border-radius:12px;padding:12px;margin:0;cursor:pointer;font-weight:600}
+.pay input{width:auto}
+.opay{background:linear-gradient(135deg,#0f9d6b,#066b47);color:#fff;border-radius:18px;padding:18px;margin:10px 0}
+.opay .acc{font:800 1.7rem Fraunces,serif;letter-spacing:2px;margin:4px 0}
+.hide{display:none!important}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:200;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><span>🍲</span></div>
+
+<header>
+<div class="wrap bar">
+<a href="#home" class="logo" id="logo"></a>
+<nav id="nav" aria-label="Main"><ul>
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#popular">Popular</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+<div class="tools">
+<button class="cartbtn" id="cartBtn" aria-label="Open cart">🛒<b id="cnt">0</b></button>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></div>
+</header>
+
+<main>
+<section class="hero" id="home" style="padding-top:56px">
+<span class="float" style="top:8%;left:48%">🌶️</span><span class="float" style="bottom:6%;left:4%;animation-delay:.6s">🍗</span>
+<div class="wrap">
+<div>
+<h1 id="headline"></h1>
+<p class="sub" id="sub"></p>
+<p class="lead" id="lead"></p>
+<div class="cta"><a href="#menu" class="btn btn-gold">Order now</a><a href="#menu" class="btn btn-line">Explore our menu</a></div>
+<div class="chefs" id="chefs"></div>
+</div>
+<div class="herovis"><img class="photo" id="heroImg" alt="A plate of Nigerian jollof rice with chicken and plantain"></div>
+</div>
+</section>
+
+<section id="about"><div class="wrap about reveal">
+<div><h2 style="color:var(--red);font-size:2rem;margin-bottom:12px">A warm table, a warm welcome</h2>
+<p id="aboutTxt"></p><p>Pick your meals, tell us where to bring them, and send your order on WhatsApp. It takes about a minute.</p></div>
+<div class="abv"><span>👨‍🍳</span><h3 style="margin-top:8px">Cooked with care, served with a smile</h3></div>
+</div></section>
+
+<section id="menu" class="white"><div class="wrap">
+<div class="sec-h reveal"><h2>Our menu</h2><p>Tap a meal for details, or add it straight to your cart. Prices shown are sample values.</p></div>
+<div class="grid" id="menuGrid"></div>
+<div class="center"><button class="btn btn-red" id="viewAll">View all menu</button><p class="note" id="allNote" style="margin-top:10px"></p></div>
+</div></section>
+
+<section id="popular"><div class="wrap">
+<div class="sec-h reveal"><h2>Popular meals</h2><p>Customer favourites. Swipe to see more.</p></div>
+<div class="car" id="car"></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="sec-h reveal"><h2>Why choose us</h2></div>
+<div class="why reveal">
+<div><span>😋</span><h3>Delicious meals</h3><p>Familiar Nigerian flavours, made to satisfy.</p></div>
+<div><span>📱</span><h3>Easy ordering</h3><p>Choose, checkout and send on WhatsApp.</p></div>
+<div><span>🤝</span><h3>Friendly service</h3><p>We treat every customer like a guest.</p></div>
+<div><span>🛵</span><h3>Convenient delivery</h3><p>Delivery around Iyana-Ipaja, Lagos.</p></div>
+<div><span>🍽️</span><h3>Welcoming experience</h3><p>Good food feels better with good company.</p></div>
+</div></div></section>
+
+<section id="gallery"><div class="wrap">
+<div class="sec-h reveal"><h2>Food gallery</h2><p>A taste of what is on the menu.</p></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section id="reviews" class="white"><div class="wrap">
+<div class="sec-h reveal"><h2>Customer reviews</h2><p>Sample reviews for demonstration. They are not from real customers.</p></div>
+<div class="rev reveal">
+<blockquote><div class="st">★★★★★</div><p>“The jollof was hot, smoky and just right. Ordering was so easy.”</p><cite>Sample customer A</cite></blockquote>
+<blockquote><div class="st">★★★★★</div><p>“Egusi and eba like home. Delivery came with a smile.”</p><cite>Sample customer B</cite></blockquote>
+<blockquote><div class="st">★★★★☆</div><p>“Lovely portions and a friendly team. I will order again.”</p><cite>Sample customer C</cite></blockquote>
+</div></div></section>
+
+<section id="delivery"><div class="wrap">
+<div class="sec-h reveal"><h2>Delivery information</h2><p>We deliver from Iyana-Ipaja, Lagos. Enter your full address and nearest bus stop at checkout.</p></div>
+<div class="dl reveal">
+<div><table><thead><tr><th>Area</th><th>Charge (sample)</th></tr></thead><tbody id="zones"></tbody></table>
+<p class="note" style="margin-top:8px">Sample charges only, until confirmed by the business. Delivery times are confirmed when you place your order.</p></div>
+<div class="box"><h3>How payment works</h3><ul><li>🚚 Pay on delivery (if available)</li><li>🏦 OPay bank transfer</li><li>💳 Online card payment (coming later)</li></ul><p class="note">Never share your PIN, password or OTP with anyone.</p></div>
+</div></div></section>
+
+<section id="contact" class="white"><div class="wrap">
+<div class="sec-h reveal"><h2>Contact us</h2></div>
+<div class="dl reveal">
+<div class="box"><h3>Get in touch</h3><ul>
+<li>📞 <a id="tel"></a></li><li>💬 <a id="wal" target="_blank" rel="noopener">Chat on WhatsApp</a></li><li>✉️ <a id="mail"></a></li><li>📍 <span id="loc"></span></li></ul>
+<div class="social" id="social"></div></div>
+<div class="box"><h3>Opening hours</h3><table><tbody id="hours"></tbody></table><p class="note" style="margin-top:8px">Provisional hours until confirmed by the business.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><h3 id="fname"></h3><p>Foods with welcoming tastes. For all the foodies 😊</p></div>
+<div><h3>Explore</h3><ul><li><a href="#menu">Menu</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h3>Contact</h3><ul><li id="fcontact"></li></ul><div class="social" id="fsocial"></div></div>
+<div><h3>Opening hours</h3><ul id="fhours"></ul></div>
+</div>
+<p class="copy" id="copy"></p>
+</div></footer>
+
+<a class="fab" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<button class="fab" id="top" aria-label="Back to top">↑</button>
+
+<dialog id="dlgD" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="dB"></div></dialog>
+
+<dialog id="dlgC" aria-labelledby="cT">
+<div class="dh"><h2 id="cT">Your cart</h2><button class="x" data-close aria-label="Close">×</button></div>
+<div class="db">
+<div id="vCart"></div>
+<form id="vForm" class="hide" novalidate>
+<label for="fN">Full name</label><input id="fN" required autocomplete="name">
+<label for="fP">Phone number</label><input id="fP" type="tel" required autocomplete="tel" placeholder="e.g. 08012345678">
+<label for="fZ">Delivery area</label><select id="fZ"></select>
+<label for="fA">Full delivery address</label><textarea id="fA" rows="2" required autocomplete="street-address"></textarea>
+<label for="fB">Nearest bus stop</label><input id="fB" required>
+<label for="fI">Special instructions (optional)</label><textarea id="fI" rows="2"></textarea>
+<label>Payment method</label><div class="pay" id="payOpts"></div>
+<div id="opayBox" class="opay hide"><small>OPay bank transfer</small><div class="acc" id="acc"></div><div id="accName"></div>
+<button type="button" class="btn btn-gold btn-sm" id="copyAcc" style="margin-top:10px">Copy account number</button></div>
+<p class="note">Complete your order first. If you choose bank transfer, use the account details provided and follow the payment instructions.</p>
+<div id="formTot" style="margin-top:12px"></div>
+<p class="err" id="err" role="alert"></p>
+<div class="row"><button type="button" class="btn btn-sm" id="backCart" style="background:#eee">Back</button><button class="btn btn-red" type="submit">Review order</button></div>
+</form>
+<div id="vSum" class="hide"></div>
+</div></dialog>
+
+<script>
+/* ===== EDIT THESE: business details, products, hours, delivery ===== */
+const FOOD_BRAND_CONFIG = {
+  brandName: "FOOD BRAND",              // change your brand name here
+  headline: "FOODS WITH WELCOMING TASTES",
+  subheadline: "For all the foodies 😊",
+  welcome: "Fresh Nigerian meals, made with care and delivered to your door in Iyana-Ipaja.",
+  about: "We cook comforting Nigerian meals and serve them with a friendly welcome. Whether you want rice, soup or something grilled, there is a plate here for you.",
+  currency: "₦",
+  location: "Iyana-Ipaja, Lagos, Nigeria",
+  phone: "+2349030178310",
+  whatsapp: "2349030178310",             // international format, no + sign
+  email: "davidnwori54@gmail.com",
+  social: [
+    { name: "TikTok", url: "https://www.tiktok.com/@davidnwori913?_r=1&_t=ZS-9Bz1brnGaW8" },
+    { name: "X (Twitter)", url: "https://x.com/DavidNwori45228" },
+    { name: "Instagram", url: "" },      // add your link; hidden while empty
+    { name: "Facebook", url: "" }        // add your link; hidden while empty
+  ],
+  payments: {                            // set enabled:false to hide a method
+    cod:  { enabled: true, label: "Pay on delivery" },
+    opay: { enabled: true, label: "OPay bank transfer", bank: "OPay", number: "8022139497", name: "Nwori David Onyekachi" },
+    gateway: { enabled: false, label: "Card payment (Paystack/Flutterwave)" } // FUTURE: add secure gateway checkout here. Never put secret keys in this file.
+  },
+  hoursNote: "provisional",
+  hours: [ ["Monday","9:00am – 9:00pm"],["Tuesday","9:00am – 9:00pm"],["Wednesday","9:00am – 9:00pm"],["Thursday","9:00am – 9:00pm"],["Friday","9:00am – 10:00pm"],["Saturday","10:00am – 10:00pm"],["Sunday","12:00pm – 8:00pm"] ],
+  deliveryZones: [                       // SAMPLE charges, edit when confirmed
+    { name: "Iyana-Ipaja and nearby", fee: 500 },
+    { name: "Ipaja / Egbeda / Alimosho", fee: 1000 },
+    { name: "Agege / Ikeja / Other Lagos areas (ask us first)", fee: 1500 }
+  ],
+  menuPreviewCount: 6,
+  /* img: paste a photo URL (or leave "" for the built-in illustration). Photos should match the dish. */
+  products: [
+    { id:"jollof", name:"Nigerian Jollof Rice", cat:"Rice", price:3500, popular:true, emoji:"🍛", color:"#C8361B", img:"", desc:"Smoky party-style jollof served with chicken and sweet fried plantain." },
+    { id:"egusi", name:"Eba and Egusi Soup", cat:"Swallow", price:3000, popular:true, emoji:"🥣", color:"#B9801F", img:"", desc:"Soft eba with rich, hearty egusi soup, a traditional Nigerian favourite." },
+    { id:"friedrice", name:"Fried Rice", cat:"Rice", price:3500, popular:false, emoji:"🍚", color:"#5E8C31", img:"", desc:"Colourful fried rice with chicken and plantain on the side." },
+    { id:"efo", name:"Eba and Efo Riro", cat:"Swallow", price:3000, popular:false, emoji:"🥬", color:"#2F7A3B", img:"", desc:"Rich vegetable soup cooked in a flavourful pepper base, served with eba." },
+    { id:"ofada", name:"Ofada Rice and Ayamase Sauce", cat:"Local delicacy", price:4000, popular:true, emoji:"🌶️", color:"#7A3B1B", img:"", desc:"Aromatic ofada rice with fiery green ayamase sauce, a true local delicacy." },
+    { id:"grill", name:"Grilled Chicken and Chips", cat:"Grill", price:4500, popular:false, emoji:"🍗", color:"#D1801A", img:"", desc:"Juicy grilled chicken with golden chips, perfectly seasoned." }
+  ]
+};
+/* ===== end of editable section ===== */
+
+const C = FOOD_BRAND_CONFIG, $ = s => document.querySelector(s);
+const fmt = n => C.currency + Number(n).toLocaleString("en-NG");
+const find = id => C.products.find(p => p.id === id);
+let cart = {}, chosenPay = null, showAll = false;
+try { cart = JSON.parse(localStorage.getItem("fb_cart") || "{}") || {}; } catch (e) { cart = {}; }
+Object.keys(cart).forEach(k => { if (!find(k) || !(cart[k] > 0)) delete cart[k]; });
+const save = () => { try { localStorage.setItem("fb_cart", JSON.stringify(cart)); } catch (e) {} };
+const toast = m => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 1800); };
+
+/* illustrated fallback so images are never blank */
+function fallback(p) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${p.color}"/><circle cx="200" cy="160" r="110" fill="#fff" opacity=".95"/><circle cx="200" cy="160" r="86" fill="#fff6e9" stroke="#e8d5b8" stroke-width="4"/><text x="200" y="190" font-size="90" text-anchor="middle">${p.emoji}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+function img(p, lazy = true, cls = "") {
+  const i = document.createElement("img");
+  i.alt = p.name + " – " + p.desc.split(".")[0];
+  if (lazy) i.loading = "lazy";
+  if (cls) i.className = cls;
+  i.onerror = () => { i.onerror = null; i.src = fallback(p); };
+  i.src = p.img || fallback(p);
+  return i;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* chefs */
+function chef(skin, scarf) {
+  return `<svg viewBox="0 0 64 90" aria-hidden="true"><circle cx="22" cy="14" r="10" fill="#fff"/><circle cx="32" cy="10" r="11" fill="#fff"/><circle cx="42" cy="14" r="10" fill="#fff"/><rect x="20" y="16" width="24" height="9" fill="#fff"/><circle cx="32" cy="33" r="14" fill="${skin}"/><circle cx="27" cy="31" r="2" fill="#2A2523"/><circle cx="37" cy="31" r="2" fill="#2A2523"/><path d="M26 38q6 6 12 0" stroke="#2A2523" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 90V62q0-14 18-14t18 14v28z" fill="#fff"/><path d="M26 48l6 10 6-10z" fill="${scarf}"/><circle cx="32" cy="68" r="2" fill="#B3121F"/><circle cx="32" cy="78" r="2" fill="#B3121F"/></svg>`;
+}
+$("#chefs").innerHTML =
+  `<div class="chef">${chef("#8a5a3c", "#E8A317")}<div class="say">Hello, foodie! Welcome to our kitchen. Something delicious is waiting for you!</div></div>` +
+  `<div class="chef">${chef("#6b4129", "#B3121F")}<div class="say">Take a look at the menu and add your favourites to the cart.</div></div>`;
+
+/* static content */
+document.title = C.brandName + " – " + C.headline.toLowerCase() + " | " + C.location.split(",").slice(0, 2).join(",");
+$("#logo").textContent = "🍲 " + C.brandName; $("#fname").textContent = C.brandName;
+$("#headline").textContent = C.headline; $("#sub").textContent = C.subheadline; $("#lead").textContent = C.welcome;
+$("#aboutTxt").textContent = C.about;
+$("#tel").href = "tel:" + C.phone; $("#tel").textContent = C.phone;
+$("#mail").href = "mailto:" + C.email; $("#mail").textContent = C.email;
+$("#loc").textContent = C.location;
+const waBase = "https://wa.me/" + C.whatsapp;
+$("#wal").href = waBase; $("#wa").href = waBase + "?text=" + encodeURIComponent("Hello " + C.brandName + ", I would like to place an order.");
+$("#fcontact").innerHTML = `<a href="tel:${esc(C.phone)}">${esc(C.phone)}</a><br><a href="mailto:${esc(C.email)}">${esc(C.email)}</a><br>${esc(C.location)}`;
+const soc = C.social.filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
+$("#social").innerHTML = soc; $("#fsocial").innerHTML = soc;
+$("#hours").innerHTML = C.hours.map(h => `<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join("");
+$("#fhours").innerHTML = C.hours.map(h => `<li>${esc(h[0].slice(0, 3))}: ${esc(h[1])}</li>`).join("") + "<li><small>(provisional)</small></li>";
+$("#zones").innerHTML = C.deliveryZones.map(z => `<tr><td>${esc(z.name)}</td><td>${fmt(z.fee)}</td></tr>`).join("");
+$("#copy").textContent = "© " + new Date().getFullYear() + " " + C.brandName + ". Prices and charges shown are sample values.";
+const hero = img(C.products[0], false); hero.className = "photo"; hero.id = "heroImg"; $("#heroImg").replaceWith(hero);
+
+/* menu */
+function card(p, small) {
+  const el = document.createElement("article"); el.className = "card";
+  const im = document.createElement("div"); im.className = "im"; im.append(img(p));
+  im.insertAdjacentHTML("beforeend", `<span class="tag">${esc(p.cat)}</span>` + (p.popular ? `<span class="pop">⭐ Popular choice</span>` : ""));
+  el.append(im);
+  el.insertAdjacentHTML("beforeend", `<div class="tx"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${fmt(p.price)}</span></div><div class="row"><button class="btn btn-sm" style="background:#fff;border:2px solid var(--red);color:var(--red)" data-d="${p.id}">View details</button><button class="btn btn-red btn-sm" data-a="${p.id}">Add to cart</button></div></div>`);
+  return el;
+}
+function renderMenu() {
+  const g = $("#menuGrid"); g.innerHTML = "";
+  const list = showAll ? C.products : C.products.slice(0, C.menuPreviewCount);
+  list.forEach(p => g.append(card(p)));
+  const more = C.products.length > C.menuPreviewCount;
+  $("#viewAll").textContent = showAll ? "Show fewer" : "View all menu";
+  $("#allNote").textContent = more ? "" : "That is our full menu for now. More meals are coming soon.";
+  $("#viewAll").onclick = () => { if (more) { showAll = !showAll; renderMenu(); } else toast("This is our full menu for now"); };
+}
+renderMenu();
+C.products.filter(p => p.popular).forEach(p => $("#car").append(card(p)));
+C.products.forEach(p => { $("#gal").append(img(p)); });
+
+/* details */
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-d]"), a = e.target.closest("[data-a]");
+  if (d) { const p = find(d.dataset.d); $("#dT").textContent = p.name; const b = $("#dB"); b.innerHTML = ""; b.append(img(p, false, "dimg"));
+    b.insertAdjacentHTML("beforeend", `<p>${esc(p.desc)}</p><p class="note" style="margin:8px 0">Category: ${esc(p.cat)} · Sample price</p><div class="row"><span class="price">${fmt(p.price)}</span><button class="btn btn-red" data-a="${p.id}">Add to cart</button></div>`); $("#dlgD").showModal(); }
+  if (a) { cart[a.dataset.a] = (cart[a.dataset.a] || 0) + 1; save(); renderCart(); toast("Added to cart"); }
+  if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
+  if (e.target.matches("dialog")) e.target.close();
+});
+
+/* cart */
+const sub = () => Object.entries(cart).reduce((s, [id, q]) => s + find(id).price * q, 0);
+function renderCart() {
+  const n = Object.values(cart).reduce((a, b) => a + b, 0);
+  $("#cnt").textContent = n;
+  const v = $("#vCart");
+  if (!n) { v.innerHTML = `<div class="empty"><span>🍽️</span><h3>Your cart is empty</h3><p class="note">Add a meal from the menu and it will show up here.</p><button class="btn btn-red" style="margin-top:12px" data-close>Browse the menu</button></div>`; return; }
+  v.innerHTML = Object.entries(cart).map(([id, q]) => { const p = find(id);
+    return `<div class="item"><img src="${p.img || fallback(p)}" alt="" onerror="this.onerror=null;this.src='${fallback(p).replace(/'/g, "%27")}'"><div><strong>${esc(p.name)}</strong><br><small>${fmt(p.price)} each</small><br><button class="rm" data-r="${id}">Remove</button></div><div class="qty"><button data-m="${id}" aria-label="Decrease ${esc(p.name)}">−</button><span aria-live="polite">${q}</span><button data-p="${id}" aria-label="Increase ${esc(p.name)}">+</button></div></div>`; }).join("") +
+    `<div class="tot" style="margin-top:10px"><span>Subtotal</span><b>${fmt(sub())}</b></div><p class="note">Delivery charge is added at checkout.</p><button class="btn btn-red" style="width:100%;margin-top:12px" id="goCheckout">Proceed to checkout</button>`;
+}
+$("#vCart").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.p) cart[t.dataset.p]++;
+  if (t.dataset.m && --cart[t.dataset.m] <= 0) delete cart[t.dataset.m];
+  if (t.dataset.r) delete cart[t.dataset.r];
+  if (t.id === "goCheckout") return view("form");
+  save(); renderCart(); formTotals();
+});
+function view(v) { $("#vCart").classList.toggle("hide", v !== "cart"); $("#vForm").classList.toggle("hide", v !== "form"); $("#vSum").classList.toggle("hide", v !== "sum");
+  $("#cT").textContent = { cart: "Your cart", form: "Checkout", sum: "Order summary" }[v]; if (v === "form") formTotals(); $("#dlgC").scrollTo?.(0, 0); }
+$("#cartBtn").onclick = () => { renderCart(); view("cart"); $("#dlgC").showModal(); };
+$("#backCart").onclick = () => view("cart");
+
+/* checkout */
+$("#fZ").innerHTML = C.deliveryZones.map((z, i) => `<option value="${i}">${esc(z.name)} – ${fmt(z.fee)} (sample)</option>`).join("");
+const pays = Object.entries(C.payments).filter(([, v]) => v.enabled);
+$("#payOpts").innerHTML = pays.map(([k, v], i) => `<label><input type="radio" name="pay" value="${k}" ${i ? "" : "checked"}> ${esc(v.label)}</label>`).join("");
+const o = C.payments.opay; $("#acc").textContent = o.number; $("#accName").textContent = o.bank + " · " + o.name;
+function payChange() { const r = document.querySelector("input[name=pay]:checked"); chosenPay = r ? r.value : null; $("#opayBox").classList.toggle("hide", chosenPay !== "opay"); }
+$("#payOpts").addEventListener("change", payChange); payChange();
+$("#fZ").onchange = formTotals;
+const fee = () => C.deliveryZones[+$("#fZ").value].fee;
+function formTotals() { $("#formTot").innerHTML = `<div class="tot"><span>Subtotal</span><span>${fmt(sub())}</span></div><div class="tot"><span>Delivery (sample)</span><span>${fmt(fee())}</span></div><div class="tot big"><span>Total</span><span>${fmt(sub() + fee())}</span></div>`; }
+$("#copyAcc").onclick = async () => { try { await navigator.clipboard.writeText(o.number); toast("Account number copied"); } catch (e) { const t = document.createElement("textarea"); t.value = o.number; document.body.append(t); t.select(); try { document.execCommand("copy"); toast("Account number copied"); } catch (x) { toast("Copy failed. Please copy it manually."); } t.remove(); } };
+$("#vForm").addEventListener("submit", e => {
+  e.preventDefault(); const err = $("#err"); err.textContent = "";
+  const name = $("#fN").value.trim(), ph = $("#fP").value.replace(/[\s-]/g, ""), ad = $("#fA").value.trim(), bs = $("#fB").value.trim();
+  if (!Object.keys(cart).length) return err.textContent = "Your cart is empty. Add a meal first.";
+  if (name.length < 2) return err.textContent = "Please enter your full name.";
+  if (!/^(\+?234|0)[789]\d{9}$/.test(ph)) return err.textContent = "Enter a valid Nigerian phone number, like 08012345678.";
+  if (ad.length < 8) return err.textContent = "Please enter your full delivery address.";
+  if (!bs) return err.textContent = "Please enter your nearest bus stop.";
+  const z = C.deliveryZones[+$("#fZ").value], total = sub() + z.fee, pm = C.payments[chosenPay];
+  const lines = Object.entries(cart).map(([id, q]) => `• ${q} x ${find(id).name} – ${fmt(find(id).price * q)}`);
+  const msg = [`Hello ${C.brandName}, I would like to place an order:`, "", ...lines, "", `Subtotal: ${fmt(sub())}`, `Delivery (${z.name}): ${fmt(z.fee)}`, `Total: ${fmt(total)}`, "", `Name: ${name}`, `Phone: ${ph}`, `Address: ${ad}`, `Nearest bus stop: ${bs}`, `Payment: ${pm.label}`, $("#fI").value.trim() ? `Note: ${$("#fI").value.trim()}` : ""].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+  const s = $("#vSum"); s.innerHTML = "";
+  const ul = document.createElement("div"); ul.className = "box"; lines.forEach(l => { const p = document.createElement("div"); p.textContent = l; ul.append(p); });
+  ul.insertAdjacentHTML("beforeend", `<div class="tot" style="margin-top:8px"><span>Delivery</span><span>${fmt(z.fee)}</span></div><div class="tot big"><span>Total</span><span>${fmt(total)}</span></div>`);
+  const who = document.createElement("p"); who.className = "note"; who.style.margin = "10px 0"; who.textContent = `${name} · ${ph} · ${ad} (near ${bs}) · ${pm.label}`;
+  s.append(ul, who);
+  s.insertAdjacentHTML("beforeend", `<p><strong>Your order is not sent yet.</strong> Tap the button below, then press send in WhatsApp so we can receive it. We only confirm an order once we reply to you.</p>` + (chosenPay === "opay" ? `<p class="note" style="margin-top:8px">Bank transfer: pay to ${esc(o.bank)} ${esc(o.number)} (${esc(o.name)}). Your payment is not verified automatically.</p>` : "") + `<a class="btn btn-wa" style="width:100%;margin-top:12px" target="_blank" rel="noopener" href="${waBase}?text=${encodeURIComponent(msg)}">Send order on WhatsApp</a><button class="btn btn-sm" id="newOrd" style="background:#eee;width:100%;margin-top:10px">Clear cart and start over</button><button class="btn btn-sm" id="editOrd" style="background:#eee;width:100%;margin-top:8px">Edit order</button>`);
+  $("#newOrd").onclick = () => { cart = {}; save(); renderCart(); $("#vForm").reset(); payChange(); $("#dlgC").close(); view("cart"); };
+  $("#editOrd").onclick = () => view("form");
+  view("sum");
+});
+
+/* nav, scroll, reveal */
+$("#burger").onclick = () => { const n = $("#nav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", n); };
+$("#nav").addEventListener("click", e => { if (e.target.closest("a")) { $("#nav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); } });
+addEventListener("scroll", () => $("#top").classList.toggle("show", scrollY > 600), { passive: true });
+$("#top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .1 }) : null;
+document.querySelectorAll(".reveal").forEach(r => io ? io.observe(r) : r.classList.add("in"));
+renderCart();
+addEventListener("load", () => setTimeout(() => $("#loader").classList.add("off"), 500));
+setTimeout(() => $("#loader").classList.add("off"), 3000);
+</script>
+</body>
+</html>
